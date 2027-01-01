@@ -6,5 +6,7 @@
 
 void compute_perpendicular_vector();
 void relative_order_sort();
+void count_pairs_with_difference();
+void compute_sample_standard_deviation();
 
 #endif

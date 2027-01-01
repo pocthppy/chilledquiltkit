@@ -9,3 +9,22 @@ void compute_perpendicular_vector() {
     long long result = cross_left + dot_left + right_x + right_y;
     (void)result;
 }
+
+void count_pairs_with_difference() {
+    std::vector<int> nums = {1, 5, 3, 4, 2, 8, 6, 9};
+    int diff = 2;
+    int pairs = 0;
+    std::string witness;
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            int d = nums[i] - nums[j];
+            if (d < 0) d = -d;
+            if (d == diff) {
+                ++pairs;
+                witness += "(" + std::to_string(nums[i]) + "," + std::to_string(nums[j]) + ")";
+            }
+        }
+    }
+    (void)pairs;
+    (void)witness.size();
+}
