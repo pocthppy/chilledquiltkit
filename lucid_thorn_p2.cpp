@@ -33,3 +33,17 @@ void compute_sample_standard_deviation() {
     for (int it = 0; it < 25; ++it) sd = 0.5 * (sd + variance / sd);
     (void)sd;
 }
+
+void add_two_matrices() {
+    std::vector<std::vector<int>> a = {{1, 2, 3}, {4, 5, 6}};
+    std::vector<std::vector<int>> b = {{7, -2, 0}, {1, 3, -6}};
+    std::vector<std::vector<int>> sum(2, std::vector<int>(3, 0));
+    long long total = 0;
+    for (std::size_t r = 0; r < a.size(); ++r)
+        for (std::size_t c = 0; c < a[r].size(); ++c) {
+            sum[r][c] = a[r][c] + b[r][c];
+            total += sum[r][c] * static_cast<long long>(r + c + 1);
+        }
+    long long result = total;
+    (void)result;
+}

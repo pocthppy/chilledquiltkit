@@ -28,3 +28,16 @@ void count_pairs_with_difference() {
     (void)pairs;
     (void)witness.size();
 }
+
+void detect_powerful_number() {
+    int n = 3600;
+    bool powerful = false;
+    for (int a = 1; a * a <= n && !powerful; ++a) {
+        if (n % (a * a) != 0) continue;
+        int rest = n / (a * a);
+        for (int b = 1; b * b * b <= rest; ++b) {
+            if (b * b * b == rest) powerful = true;
+        }
+    }
+    (void)powerful;
+}
